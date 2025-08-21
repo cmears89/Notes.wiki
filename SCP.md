@@ -10,10 +10,10 @@ scp file1 file2 user@host:/path/to/directory            # copying multiple files
 
 scp -r /path/to/directory user@host:/path/to/directory  # Copying an entire directory with scp command
 
--r      # transfer directory 
--v      # see the transfer details
--C      # copy files with compression
--l 800  # limit bandwidth with 800
--p      # preserving the original attributes of the copied files
--P      # connection port
--q      # hidden the output
+* -r      # transfer directory 
+* -v      # see the transfer details
+* -C      # copy files with compression
+* -l 800  # limit bandwidth with 800
+* -p      # preserving the original attributes of the copied files
+* -P      # connection port
+* -q      # hidden the output
