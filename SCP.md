@@ -17,5 +17,5 @@ scp -r /path/to/directory user@host:/path/to/directory  # Copying an entire dire
 * -l 800    # limit bandwidth with 800
 * -p        # preserving the original attributes of the copied files
 * -P        # connection port
-* -q      # hidden the output
+* -q        # hidden the output
 ```
