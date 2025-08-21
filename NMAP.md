@@ -85,6 +85,7 @@ A quick reference for common Nmap commands and options, focused on network disco
 ## Examples
 
 ```bash
+nmap --script smb-enum-shares,smb-enum-users -p 445 <target> #Checks Null SMB Login
 nmap -A -T4 10.10.10.1           # Aggressive scan with OS and version detection
 nmap -p 80,443,445 192.168.1.1   # Scan common web and SMB ports
 nmap --script smb-vuln* 10.0.0.5 # Run all SMB vulnerability scripts
