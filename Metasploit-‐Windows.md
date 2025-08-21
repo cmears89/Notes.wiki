@@ -21,46 +21,46 @@ msfupdate           # Update Metasploit modules
 
 ---
 
-## Useful Scanners for Windows
+## Scanners (with Use Case)
 
-| Name                              | Module Path                             | Usage Example                        |
-|------------------------------------|-----------------------------------------|--------------------------------------|
-| SMB Version Scanner                | auxiliary/scanner/smb/smb_version       | `use auxiliary/scanner/smb/smb_version` |
-| SMB Login Brute Force              | auxiliary/scanner/smb/smb_login         | `use auxiliary/scanner/smb/smb_login` |
-| NetBIOS Name Service               | auxiliary/scanner/netbios/nbname        | `use auxiliary/scanner/netbios/nbname` |
-| MSRPC Enumeration                  | auxiliary/scanner/dcerpc/endpoint_mapper| `use auxiliary/scanner/dcerpc/endpoint_mapper` |
-| SMB Share Enumeration              | auxiliary/scanner/smb/smb_enumshares    | `use auxiliary/scanner/smb/smb_enumshares` |
-| SMB Pipe Enumeration               | auxiliary/scanner/smb/smb_enumpipes     | `use auxiliary/scanner/smb/smb_enumpipes` |
-| Port Scanner                       | auxiliary/scanner/portscan/tcp          | `use auxiliary/scanner/portscan/tcp` |
-| Service Enumeration                | auxiliary/scanner/smb/smb_enumservices  | `use auxiliary/scanner/smb/smb_enumservices` |
-| Windows Gather Enum (users/groups) | auxiliary/gather/windows_enum_users     | `use auxiliary/gather/windows_enum_users` |
-
----
-
-## Common Windows Exploits
-
-| Name                       | Module Path                                 | Usage Example                        |
-|----------------------------|---------------------------------------------|--------------------------------------|
-| EternalBlue (MS17-010)     | exploit/windows/smb/ms17_010_eternalblue    | `use exploit/windows/smb/ms17_010_eternalblue` |
-| SMBGhost (CVE-2020-0796)   | exploit/windows/smb/smbghost                | `use exploit/windows/smb/smbghost`   |
-| MS08-067                   | exploit/windows/smb/ms08_067_netapi         | `use exploit/windows/smb/ms08_067_netapi` |
-| PrintNightmare             | exploit/windows/printnightmare/cve_2021_34527| `use exploit/windows/printnightmare/cve_2021_34527` |
-| BlueKeep (RDP)             | exploit/windows/rdp/cve_2019_0708_bluekeep  | `use exploit/windows/rdp/cve_2019_0708_bluekeep` |
-| Token Impersonation        | post/windows/manage/execute_powershell      | `use post/windows/manage/execute_powershell` |
-| Local Priv Esc (Juicy Potato)| exploit/windows/local/juicy_potato        | `use exploit/windows/local/juicy_potato` |
+| Name                              | Module Path                             | When/Why to Use                                      |
+|------------------------------------|-----------------------------------------|------------------------------------------------------|
+| SMB Version Scanner                | auxiliary/scanner/smb/smb_version       | Identify SMB version and detect vulnerable targets.  |
+| SMB Login Brute Force              | auxiliary/scanner/smb/smb_login         | Brute-force SMB credentials to find valid logins.    |
+| NetBIOS Name Service               | auxiliary/scanner/netbios/nbname        | Discover NetBIOS names and network devices.          |
+| MSRPC Enumeration                  | auxiliary/scanner/dcerpc/endpoint_mapper| Enumerate MSRPC endpoints for lateral movement.      |
+| SMB Share Enumeration              | auxiliary/scanner/smb/smb_enumshares    | Discover accessible SMB shares for file access.      |
+| SMB Pipe Enumeration               | auxiliary/scanner/smb/smb_enumpipes     | Find named pipes used by services for further attack.|
+| Port Scanner                       | auxiliary/scanner/portscan/tcp          | Scan for open TCP ports on the target host.          |
+| Service Enumeration                | auxiliary/scanner/smb/smb_enumservices  | List Windows services for privilege escalation.      |
+| Windows Enum Users                 | auxiliary/gather/windows_enum_users     | Enumerate local users for brute-force or escalation. |
 
 ---
 
-## Common Windows Payloads
+## Exploits (with Use Case)
 
-| Name                      | Payload Path                                | Usage Example                        |
-|---------------------------|---------------------------------------------|--------------------------------------|
-| Reverse TCP Shell         | windows/meterpreter/reverse_tcp             | `set PAYLOAD windows/meterpreter/reverse_tcp` |
-| Reverse HTTPS             | windows/meterpreter/reverse_https           | `set PAYLOAD windows/meterpreter/reverse_https` |
-| Bind TCP Shell            | windows/meterpreter/bind_tcp                | `set PAYLOAD windows/meterpreter/bind_tcp` |
-| PowerShell Reverse TCP    | windows/powershell_reverse_tcp              | `set PAYLOAD windows/powershell_reverse_tcp` |
-| Shell Reverse TCP         | windows/shell/reverse_tcp                   | `set PAYLOAD windows/shell/reverse_tcp` |
-| VNC Inject                | windows/vncinject/reverse_tcp               | `set PAYLOAD windows/vncinject/reverse_tcp` |
+| Name                       | Module Path                                 | When/Why to Use                                        |
+|----------------------------|---------------------------------------------|--------------------------------------------------------|
+| EternalBlue (MS17-010)     | exploit/windows/smb/ms17_010_eternalblue    | Exploit vulnerable SMBv1; high-value remote code exec. |
+| SMBGhost (CVE-2020-0796)   | exploit/windows/smb/smbghost                | Exploit modern SMBv3 servers for system shell access.  |
+| MS08-067                   | exploit/windows/smb/ms08_067_netapi         | Target legacy Windows for remote code execution.       |
+| PrintNightmare             | exploit/windows/printnightmare/cve_2021_34527| Abuse vulnerable Print Spooler for remote code exec.   |
+| BlueKeep (RDP)             | exploit/windows/rdp/cve_2019_0708_bluekeep  | Remotely exploit RDP for code execution.               |
+| Token Impersonation        | post/windows/manage/execute_powershell      | Run PowerShell as another user for privilege escalation.|
+| Juicy Potato (Local PrivEsc)| exploit/windows/local/juicy_potato         | Escalate privileges locally via token abuse.           |
+
+---
+
+## Payloads (with Use Case)
+
+| Name                      | Payload Path                                | When/Why to Use                                      |
+|---------------------------|---------------------------------------------|------------------------------------------------------|
+| Reverse TCP Meterpreter    | windows/meterpreter/reverse_tcp             | Get interactive remote shell over TCP.               |
+| Reverse HTTPS Meterpreter  | windows/meterpreter/reverse_https           | Evade firewalls/proxies with encrypted comms.         |
+| Bind TCP Meterpreter       | windows/meterpreter/bind_tcp                | Target listens for your connection; used in NAT.      |
+| PowerShell Reverse TCP     | windows/powershell_reverse_tcp              | Execute shell via PowerShell, often AV evasion.       |
+| Shell Reverse TCP          | windows/shell/reverse_tcp                   | Lightweight shell, use if Meterpreter is detected.    |
+| VNC Inject                 | windows/vncinject/reverse_tcp               | Get remote desktop access for GUI interaction.        |
 
 ---
 
@@ -77,21 +77,7 @@ run
 
 ---
 
-## Post-Exploitation Modules
-
-| Name                           | Module Path                                 |
-|--------------------------------|---------------------------------------------|
-| Hashdump (dump SAM hashes)     | post/windows/gather/hashdump                |
-| Mimikatz (dump creds)          | post/windows/gather/credentials/mimikatz    |
-| Screenshot                    | post/windows/manage/screen_capture          |
-| Keylog                         | post/windows/capture/keylog_recorder        |
-| Persistence                    | post/windows/manage/persistence             |
-| Enum Domain Accounts           | post/windows/gather/enum_domain_accounts    |
-| Dump LSA Secrets               | post/windows/gather/lsa_secrets             |
-
----
-
-## Useful Commands
+## Meterpreter Useful Commands
 
 | Action                  | Command                        |
 |-------------------------|--------------------------------|
@@ -103,6 +89,22 @@ run
 | List processes          | `ps`                           |
 | Migrate process         | `migrate <pid>`                |
 | Get webcam shot         | `webcam_snap`                  |
+
+*(These are commands to run inside a Meterpreter shell after exploitation.)*
+
+---
+
+## Post-Exploitation Modules
+
+| Name                           | Module Path                                 | When/Why to Use                                 |
+|--------------------------------|---------------------------------------------|-------------------------------------------------|
+| Hashdump (dump SAM hashes)     | post/windows/gather/hashdump                | Extract local password hashes for offline crack.|
+| Mimikatz (dump creds)          | post/windows/gather/credentials/mimikatz    | Dump plaintext passwords and secrets.           |
+| Screenshot                    | post/windows/manage/screen_capture          | Capture screen for surveillance or recon.       |
+| Keylog                         | post/windows/capture/keylog_recorder        | Record keystrokes for further credential theft. |
+| Persistence                    | post/windows/manage/persistence             | Maintain long-term access post-compromise.      |
+| Enum Domain Accounts           | post/windows/gather/enum_domain_accounts    | List domain users for further targeting.        |
+| Dump LSA Secrets               | post/windows/gather/lsa_secrets             | Extract sensitive secrets from Local Security Authority.|
 
 ---
 
