@@ -1,6 +1,6 @@
-### SSH Notes
+SSH Notes
 
-### Reverse:
+### Reverse
 ```
   ssh -R destination port:local address: local port username@ip
 ```
