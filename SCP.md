@@ -1,3 +1,4 @@
+```
 SCP Commands
 
 scp <options> source_path destination_path
@@ -17,3 +18,4 @@ scp -r /path/to/directory user@host:/path/to/directory  # Copying an entire dire
 * -p        # preserving the original attributes of the copied files
 * -P        # connection port
 * -q      # hidden the output
+```
