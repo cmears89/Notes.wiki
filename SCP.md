@@ -1,6 +1,5 @@
+### SCP Commands
 ```
-SCP Commands
-
 scp <options> source_path destination_path
 
 scp file user@host:/path/to/file                        # copying a file to the remote system using scp command
