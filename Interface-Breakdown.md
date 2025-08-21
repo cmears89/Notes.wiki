@@ -25,4 +25,19 @@ link/ether 00:0c:29:9a:2d:94 brd ff:ff:ff:ff:ff:ff
 - **brd ff:ff:ff:ff:ff:ff**: Broadcast MAC address.
 
 ---
+
+### IPv4 Address
+```
+inet 192.168.3.68/24 brd 192.168.3.255 scope global dynamic noprefixroute ens33
+   valid_lft 84062sec preferred_lft 84062sec
+```
+- **inet 192.168.3.68/24**: IPv4 address with subnet mask (/24 = 255.255.255.0).
+- **brd 192.168.3.255**: Broadcast address for the subnet.
+- **scope global**: Address is globally routable (not local-only).
+- **dynamic**: Assigned via DHCP.
+- **noprefixroute**: No automatic prefix route added.
+- **ens33**: Interface name.
+- **valid_lft 84062sec**: Time (seconds) until the address expires.
+- **preferred_lft 84062sec**: Preferred time (seconds) until renewal is needed.
+
 ```
