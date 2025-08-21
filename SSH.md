@@ -24,16 +24,16 @@ Can drop user config at users home directory/.ssh
 ```
 #--------Host1
 Host Pi
-   HostName 192.168.3.15
+   HostName 192.168.X.X
    User collin
    Port 22
 
 #------Host2
 Host Zima
-   HostName 192.168.1.215
+   HostName 192.168.X.X
    User cmears
    Port 22
    ProxyJump Pi
-
-[Handy SSH Page](https://quickref.me/ssh.html)
 ```
+[Handy SSH Page](https://quickref.me/ssh.html)
+
