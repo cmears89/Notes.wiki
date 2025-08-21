@@ -1,0 +1,30 @@
+SSH Notes
+ Reverse:
+  ssh -R destination port:local address: local port username@ip
+
+ Local
+  ssh -L local port: local address: remote port  username@ip
+
+ Jump
+ ssh -J user@ip user@ip 
+
+ Fun Stuff:
+  Dont forget you can jump a local/remote shell
+
+SSH Files are located at /etc/ssh
+ 
+Can drop user config at users home directory/.ssh  
+
+SSH Config format
+#--------Host1
+Host Pi
+   HostName 192.168.3.15
+   User collin
+   Port 22
+
+#------Host2
+Host Zima
+   HostName 192.168.1.215
+   User cmears
+   Port 22
+   ProxyJump Pi
