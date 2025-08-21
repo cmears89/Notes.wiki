@@ -21,7 +21,7 @@ msfupdate           # Update Metasploit modules
 
 ---
 
-## Scanners (with Use Case)
+## Scanners 
 
 | Name                              | Module Path                             | When/Why to Use                                      |
 |------------------------------------|-----------------------------------------|------------------------------------------------------|
@@ -30,19 +30,17 @@ msfupdate           # Update Metasploit modules
 | NetBIOS Name Service               | auxiliary/scanner/netbios/nbname        | Discover NetBIOS names and network devices.          |
 | MSRPC Enumeration                  | auxiliary/scanner/dcerpc/endpoint_mapper| Enumerate MSRPC endpoints for lateral movement.      |
 | SMB Share Enumeration              | auxiliary/scanner/smb/smb_enumshares    | Discover accessible SMB shares for file access.      |
-| SMB Pipe Enumeration               | auxiliary/scanner/smb/smb_enumpipes     | Find named pipes used by services for further attack.|
 | Port Scanner                       | auxiliary/scanner/portscan/tcp          | Scan for open TCP ports on the target host.          |
-| Service Enumeration                | auxiliary/scanner/smb/smb_enumservices  | List Windows services for privilege escalation.      |
-| Windows Enum Users                 | auxiliary/gather/windows_enum_users     | Enumerate local users for brute-force or escalation. |
+| SMB User Enumeration               | auxiliary/scanner/smb/smb_enumusers     | SMB User Enumeration (SAM EnumUsers)
 
 ---
 
-## Exploits (with Use Case)
+## Exploits 
 
 | Name                       | Module Path                                 | When/Why to Use                                        |
 |----------------------------|---------------------------------------------|--------------------------------------------------------|
 | EternalBlue (MS17-010)     | exploit/windows/smb/ms17_010_eternalblue    | Exploit vulnerable SMBv1; high-value remote code exec. |
-| SMBGhost (CVE-2020-0796)   | exploit/windows/smb/smbghost                | Exploit modern SMBv3 servers for system shell access.  |
+| SMBGhost (CVE-2020-0796)   | exploit/windows/smb/cve_2020_0796_smbghost  | Exploit modern SMBv3 servers for system shell access.  |
 | MS08-067                   | exploit/windows/smb/ms08_067_netapi         | Target legacy Windows for remote code execution.       |
 | PrintNightmare             | exploit/windows/printnightmare/cve_2021_34527| Abuse vulnerable Print Spooler for remote code exec.   |
 | BlueKeep (RDP)             | exploit/windows/rdp/cve_2019_0708_bluekeep  | Remotely exploit RDP for code execution.               |
@@ -51,7 +49,7 @@ msfupdate           # Update Metasploit modules
 
 ---
 
-## Payloads (with Use Case)
+## Payloads 
 
 | Name                      | Payload Path                                | When/Why to Use                                      |
 |---------------------------|---------------------------------------------|------------------------------------------------------|
