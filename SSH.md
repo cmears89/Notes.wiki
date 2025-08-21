@@ -1,16 +1,19 @@
 ```
 SSH Notes
- Reverse:
+
+### Reverse:
   ssh -R destination port:local address: local port username@ip
 
- Local
+### Local
   ssh -L local port: local address: remote port  username@ip
 
- Jump
+### Jump
  ssh -J user@ip user@ip 
 
- Fun Stuff:
+### Fun Stuff:
   Dont forget you can jump a local/remote shell
+
+### SSH Files 
 
 SSH Files are located at /etc/ssh
  
