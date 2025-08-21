@@ -28,3 +28,5 @@ Host Zima
    User cmears
    Port 22
    ProxyJump Pi
+
+[Handy SSH Page](https://quickref.me/ssh.html)
