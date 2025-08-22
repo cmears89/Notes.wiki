@@ -46,6 +46,9 @@ sudo sysctl -w net.ipv4.ip_forward=1
 sudo iptables -t nat -A POSTROUTING -s 192.168.3.0/24 -o eth1 -j MASQUERADE
 sudo iptables -A FORWARD -i eth0 -o eth1 -j ACCEPT
 sudo iptables -A FORWARD -i eth1 -o eth0 -j ACCEPT
+
+Example
+sudo iptables -t nat -A POSTROUTING -s 192.168.3.0/24 -d 192.168.1.100 -p icmp -j SNAT --to-source 192.168.1.50
 ```
 
 ---
