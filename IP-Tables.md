@@ -50,18 +50,18 @@ sudo iptables -A FORWARD -i eth1 -o eth0 -j ACCEPT
 
 ---
 
-## Step 2: Capture Traffic with tcpdump
+Step 2: Capture Traffic with tcpdump
 
-### A. On VLAN 10 (eth0) – Before NAT
+A. On VLAN 10 (eth0) – Before NAT
 
 This will show packets leaving your VLAN 10 device with the source IP `192.168.3.X`.
 
 ```bash
 sudo tcpdump -i eth0 -n host 192.168.3.X
 ```
-*Replace `192.168.3.X` with your actual host IP.*
+Replace `192.168.3.X` with your actual host IP.
 
-### **B. On NAT Interface (eth1) – After NAT**
+B. On NAT Interface (eth1) – After NAT
 
 This will show packets as they leave via `eth1`, now with the source IP as `192.168.1.X`.
 
