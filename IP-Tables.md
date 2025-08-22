@@ -39,7 +39,7 @@ sudo iptables -A OUTPUT -m state --state ESTABLISHED,RELATED -j ACCEPT
 sudo iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
 ```
 
-# **Step 1: Enable IP Forwarding and NAT**
+## Enable IP Forwarding and NAT
 
 ```bash
 sudo sysctl -w net.ipv4.ip_forward=1
@@ -50,9 +50,9 @@ sudo iptables -A FORWARD -i eth1 -o eth0 -j ACCEPT
 
 ---
 
-## **Step 2: Capture Traffic with tcpdump**
+## Step 2: Capture Traffic with tcpdump
 
-### **A. On VLAN 10 (eth0) – Before NAT**
+### A. On VLAN 10 (eth0) – Before NAT
 
 This will show packets leaving your VLAN 10 device with the source IP `192.168.3.X`.
 
