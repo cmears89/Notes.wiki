@@ -95,7 +95,9 @@ ss -tulnp | grep 443
 | -s     | Summary           |
 
 ---
-
+```
+ip route add 192.168.3.0/24 via 192.168.1.254
+```
 ## Resources
 
 - [ip man page](https://man7.org/linux/man-pages/man8/ip.8.html)
