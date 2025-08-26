@@ -102,7 +102,6 @@ upload /home/kali/file.txt C:/Users/Administrator/Desktop/file.txt
 |--------------------------------|---------------------------------------------|-------------------------------------------------|
 | Hashdump (dump SAM hashes)     | post/windows/gather/hashdump                | Extract local password hashes for offline crack.|
 | Mimikatz (dump creds)          | post/windows/gather/credentials/mimikatz    | Dump plaintext passwords and secrets.           |
-| Screenshot                    | post/windows/manage/screen_capture          | Capture screen for surveillance or recon.       |
 | Keylog                         | post/windows/capture/keylog_recorder        | Record keystrokes for further credential theft. |
 | Persistence                    | post/windows/manage/persistence             | Maintain long-term access post-compromise.      |
 | Enum Domain Accounts           | post/windows/gather/enum_domain_accounts    | List domain users for further targeting.        |
