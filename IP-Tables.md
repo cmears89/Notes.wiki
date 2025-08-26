@@ -143,3 +143,4 @@ sudo iptables -X
 ## References
 - [iptables man page](https://man7.org/linux/man-pages/man8/iptables.8.html)
 - [Ubuntu Community Help: iptables](https://help.ubuntu.com/community/IptablesHowTo)
+[MASQUERADE](https://www.geeksforgeeks.org/linux-unix/using-masquerading-with-iptables-for-network-address-translation-nat/)
