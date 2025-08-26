@@ -1,10 +1,14 @@
 Welcome to the Notes wiki!
 ---
+[ICACLS](https://github.com/cmears89/Notes/wiki/ICACLS)
+---
 [InterFace Breakdown](https://github.com/cmears89/Notes/wiki/Interface-Breakdown)
 ---
 [IP Tables](https://github.com/cmears89/Notes/wiki/IP-Tables)
 ---
 [Linux Networking](https://github.com/cmears89/Notes/wiki/Linux-Networking)
+---
+[Linux Perms](https://github.com/cmears89/Notes/wiki/Linux-Permissions)
 ---
 [MetaSploit Windows](https://github.com/cmears89/Notes/wiki/Metasploit-%E2%80%90Windows) / [PSEXEC SMB DCOM](https://github.com/cmears89/Notes/wiki/PSEXEC-SMB-DCOM-Cheat)
 ---
@@ -17,5 +21,7 @@ Welcome to the Notes wiki!
 [Terminator](https://github.com/cmears89/Notes/wiki/Terminator) / [TMUX](https://github.com/cmears89/Notes/wiki/TMUX)
 ---
 [Windows File Navigation](https://github.com/cmears89/Notes/wiki/Windows-File-Navigation) / [Windows NET Commands](https://github.com/cmears89/Notes/wiki/Windows-Net-Commands)
+---
+[Windows Firewalls](https://github.com/cmears89/Notes/wiki/Windows-Firewall-CLI-Cheat)
 ---
 [WireGuard](https://github.com/cmears89/Notes/wiki/WireGuard)
