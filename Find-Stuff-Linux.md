@@ -54,8 +54,16 @@ Find files containing a string:
 ```bash
 grep -r "search_text" /path/to/search/
 ```
-
 ---
+## 8. Locate Process Sources
+
+| OS      | Command/Method                                               | Output                |
+|---------|-------------------------------------------------------------|-----------------------|
+| Windows | `Get-Process -Id 1234 | Select-Object Path`                 | Path to executable    |
+| Windows | `wmic process where processid=1234 get ExecutablePath`       | Path to executable    |
+| Linux   | `readlink -f /proc/1234/exe`                                | Path to executable    |
+| Linux   | ` ls -l /proc/1234/exe`                                     | Path to executable    | 
+
 
 ## Tips
 
