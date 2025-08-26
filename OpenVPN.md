@@ -1,7 +1,4 @@
 # OpenVPN Tunnel Cheat Sheet
-
-This cheat sheet covers the essential steps to set up an OpenVPN tunnel between two Linux machines: a **server** and a **client**.
-
 ---
 
 ## 1. **Install OpenVPN**
