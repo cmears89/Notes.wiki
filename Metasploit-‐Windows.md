@@ -51,9 +51,9 @@ msfupdate           # Update Metasploit modules
 
 ## Payloads 
 
-| Name                      | Payload Path                                | When/Why to Use                                      |
+| Name                      | Payload Path                                | When/Why to Use                                      | Syntax example |
 |---------------------------|---------------------------------------------|------------------------------------------------------|
-| Reverse TCP Meterpreter    | windows/meterpreter/reverse_tcp             | Get interactive remote shell over TCP.               |
+| Reverse TCP Meterpreter    | windows/meterpreter/reverse_tcp             | Get interactive remote shell over TCP.               | upload /home/kali/file.txt C:/Users/Administrator/Desktop/file.txt |
 | Reverse HTTPS Meterpreter  | windows/meterpreter/reverse_https           | Evade firewalls/proxies with encrypted comms.         |
 | Bind TCP Meterpreter       | windows/meterpreter/bind_tcp                | Target listens for your connection; used in NAT.      |
 | PowerShell Reverse TCP     | windows/powershell_reverse_tcp              | Execute shell via PowerShell, often AV evasion.       |
