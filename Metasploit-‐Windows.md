@@ -51,14 +51,14 @@ msfupdate           # Update Metasploit modules
 
 ## Payloads 
 
-| Name                      | Payload Path                                | When/Why to Use                                      | Syntax example |
+| Name                      | Payload Path                                | When/Why to Use                                      | 
 |---------------------------|---------------------------------------------|------------------------------------------------------|
-| Reverse TCP Meterpreter    | windows/meterpreter/reverse_tcp             | Get interactive remote shell over TCP.               | upload /home/kali/file.txt C:/Users/Administrator/Desktop/file.txt |
-| Reverse HTTPS Meterpreter  | windows/meterpreter/reverse_https           | Evade firewalls/proxies with encrypted comms.         |
-| Bind TCP Meterpreter       | windows/meterpreter/bind_tcp                | Target listens for your connection; used in NAT.      |
-| PowerShell Reverse TCP     | windows/powershell_reverse_tcp              | Execute shell via PowerShell, often AV evasion.       |
-| Shell Reverse TCP          | windows/shell/reverse_tcp                   | Lightweight shell, use if Meterpreter is detected.    |
-| VNC Inject                 | windows/vncinject/reverse_tcp               | Get remote desktop access for GUI interaction.        |
+| Reverse TCP Meterpreter    | windows/meterpreter/reverse_tcp             | Get interactive remote shell over TCP.               | 
+| Reverse HTTPS Meterpreter  | windows/meterpreter/reverse_https           | Evade firewalls/proxies with encrypted comms.         | 
+| Bind TCP Meterpreter       | windows/meterpreter/bind_tcp                | Target listens for your connection; used in NAT.      | 
+| PowerShell Reverse TCP     | windows/powershell_reverse_tcp              | Execute shell via PowerShell, often AV evasion.       | 
+| Shell Reverse TCP          | windows/shell/reverse_tcp                   | Lightweight shell, use if Meterpreter is detected.    | 
+| VNC Inject                 | windows/vncinject/reverse_tcp               | Get remote desktop access for GUI interaction.        | 
 
 ---
 
@@ -77,10 +77,10 @@ run
 
 ## Meterpreter Useful Commands
 
-| Action                  | Command                        |
+| Action                  | Command                        | Syntax |
 |-------------------------|--------------------------------|
 | Background session      | `background`                   |
-| Upload file             | `upload <local> <remote>`      |
+| Upload file             | `upload <local> <remote>`      | upload /home/kali/file.txt C:/Users/Administrator/Desktop/file.txt |
 | Download file           | `download <remote> <local>`    |
 | Get system info         | `sysinfo`                      |
 | Get user tokens         | `getuid`                       |
