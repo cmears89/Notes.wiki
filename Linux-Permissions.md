@@ -1,4 +1,4 @@
-# 🐧 Linux Permissions Cheat Sheet
+# Linux Permissions Cheat Sheet
 
 ## 1. File Types
 Regular file
