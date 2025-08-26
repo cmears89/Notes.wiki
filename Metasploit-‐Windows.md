@@ -77,10 +77,10 @@ run
 
 ## Meterpreter Useful Commands
 
-| Action                  | Command                        | Syntax |
+| Action                  | Command                        | 
 |-------------------------|--------------------------------|
 | Background session      | `background`                   |
-| Upload file             | `upload <local> <remote>`      | upload /home/kali/file.txt C:/Users/Administrator/Desktop/file.txt |
+| Upload file             | `upload <local> <remote>`      | |
 | Download file           | `download <remote> <local>`    |
 | Get system info         | `sysinfo`                      |
 | Get user tokens         | `getuid`                       |
@@ -90,6 +90,10 @@ run
 
 *(These are commands to run inside a Meterpreter shell after exploitation.)*
 
+```
+Example
+upload /home/kali/file.txt C:/Users/Administrator/Desktop/file.txt
+```
 ---
 
 ## Post-Exploitation Modules
