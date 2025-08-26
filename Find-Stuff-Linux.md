@@ -1,0 +1,65 @@
+# Cheat Sheet: Linux Commands to Locate a File
+
+## 1. **find**
+Search for files by name or pattern:
+
+```bash
+find /path/to/search -name "filename.txt"
+find /home -iname "*.jpg"    # Case-insensitive search for JPGs
+```
+
+## 2. **locate**
+Searches a prebuilt database (very fast):
+
+```bash
+locate filename.txt
+locate "*.conf"
+```
+> Run `sudo updatedb` to update the database if needed.
+
+## 3. **which**
+Find the location of executables in PATH:
+
+```bash
+which python
+which gcc
+```
+
+## 4. **whereis**
+Locate binary, source, and man pages:
+
+```bash
+whereis ls
+whereis apache2
+```
+
+## 5. **type**
+Show how a command is interpreted (alias, binary, etc):
+
+```bash
+type ls
+type nano
+```
+
+## 6. **find with exec (to perform actions on found files)**
+Delete all `.tmp` files in a folder:
+
+```bash
+find /path/to/search -name "*.tmp" -exec rm {} \;
+```
+
+## 7. **grep**
+Find files containing a string:
+
+```bash
+grep -r "search_text" /path/to/search/
+```
+
+---
+
+## Tips
+
+- Use `-iname` for case-insensitive searches with `find`.
+- Wildcards (`*`) can be used with most commands.
+- If you get too many results with `locate`, try `locate | grep keyword`.
+- The `find` command is best for real-time, deep searches; `locate` is fastest for common files.
