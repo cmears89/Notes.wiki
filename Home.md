@@ -24,4 +24,4 @@ Welcome to the Notes wiki!
 ---
 [Windows Firewalls](https://github.com/cmears89/Notes/wiki/Windows-Firewall-CLI-Cheat)
 ---
-[WireGuard](https://github.com/cmears89/Notes/wiki/WireGuard)
+[WireGuard](https://github.com/cmears89/Notes/wiki/WireGuard) / [OpenVPN](https://github.com/cmears89/Notes/wiki/OpenVPN)
