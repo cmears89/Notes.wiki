@@ -1,4 +1,4 @@
-# 🪟 Windows icacls Cheat Sheet
+# Windows icacls Cheat Sheet
 
 `icacls` is the modern Windows tool for viewing and modifying file/directory permissions (NTFS ACLs).
 
@@ -131,4 +131,4 @@ Edit
 
 ---
 
-⚡ **Tip:** Always test with `/C` and `/T` carefully — recursive changes can modify thousands of files at onc
+⚡ **Tip:** Always test with `/C` and `/T` carefully — recursive changes can modify thousands of files at once
