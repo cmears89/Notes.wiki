@@ -4,6 +4,44 @@
 ---
 https://github.com/user-attachments/assets/96ed2734-0d07-4019-9bd0-b30a02698e20
 ---
+## Commands Step by step from Wireguard Quick start video
+```
+peerA # ip link add wg0 type wireguard
+peerA # ip addr add 10.0.0.1/24 dev wg0
+peerA # wg set wg0 private-key ./private
+peerA # ip link set wg0 up
+peerA # ip addr
+peerA # wg
+interface: wg0
+  public key: <Key>
+  private key: <Key>
+  listening port: 51820
+
+peerA # wg set wg0 peer <Peers Public Key> allowed-ips 10.0.0.2/32 endpoint 192.168.1.2:51820
+
+
+
+peerB # ip link add wg0 type wireguard
+peerB # ip addr add 10.0.0.2/24 dev wg0
+peerB # wg set wg0 private-key ./private
+peerB # ip link set wg0 up
+peerB # wg
+interface: wg0
+  public key: <Key>
+  private key: <Key>
+  listening port: 51820
+
+peerB # wg set wg0 peer <Peers Public Key> allowed-ips 10.0.0.1/32 endpoint 192.168.1.1:51820
+
+Ping both from either side and verify that the link is up
+
+```
+
+
+
+
+#BOOTY CHEEKS BELOW BE WARNED I HAVE NOT FULLY TROUBLESHOT WHY THIS DOES NOT WORK #
+
 ## 1. Key Generation
 
 On **Device 1**:
