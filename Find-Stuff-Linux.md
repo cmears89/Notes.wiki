@@ -63,7 +63,7 @@ grep -r "search_text" /path/to/search/
 | Windows | `wmic process where processid=1234 get ExecutablePath`       | Path to executable    |
 | Linux   | `readlink -f /proc/1234/exe`                                | Path to executable    |
 | Linux   | ` ls -l /proc/1234/exe`                                     | Path to executable    | 
-
+| Linux   |  ps -p <PID>                                                | Proceess info.        |
 
 ## Tips
 
