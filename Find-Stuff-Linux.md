@@ -64,7 +64,44 @@ grep -r "search_text" /path/to/search/
 | Linux   | `readlink -f /proc/1234/exe`                                | Path to executable    |
 | Linux   | ` ls -l /proc/1234/exe`                                     | Path to executable    | 
 | Linux   |  ps -p <PID>                                                | Proceess info.        |
+---
+## Finding Users
 
+## 1. List all user accounts (from `/etc/passwd`)
+```bash
+cat /etc/passwd
+```
+
+## 2. Show currently logged-in users
+```bash
+who
+```
+
+## 3. List all currently logged-in users (unique)
+```bash
+users
+```
+
+## 4. See last logged-in users
+```bash
+last
+```
+
+## 5. Print usernames only (from `/etc/passwd`)
+```bash
+cut -d: -f1 /etc/passwd
+```
+
+## 6. Check which users have sudo privileges
+```bash
+grep '^sudo' /etc/group
+```
+
+## 7. Show user info (home, shell, etc.) for a specific user
+```bash
+getent passwd <username>
+```
+---
 ## Tips
 
 - Use `-iname` for case-insensitive searches with `find`.
