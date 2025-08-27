@@ -6,6 +6,7 @@ https://github.com/user-attachments/assets/96ed2734-0d07-4019-9bd0-b30a02698e20
 ---
 ## Commands Step by step from Wireguard Quick start video
 ```
+###PEER A###
 wg genkey > private
 wg pubkey < private
 ip link add wg0 type wireguard
@@ -20,10 +21,11 @@ interface: wg0
   private key: <Key>
   listening port: 51820
 
-peerA # wg set wg0 peer <Peers Public Key> allowed-ips 10.0.0.2/32 endpoint 192.168.1.2:51820
+wg set wg0 peer <Peers Public Key> allowed-ips 10.0.0.2/32 endpoint 192.168.1.2:51820
 
-
-
+###PEER B###
+wg genkey > private
+wg pubkey < private
 peerB # ip link add wg0 type wireguard
 peerB # ip addr add 10.0.0.2/24 dev wg0
 peerB # wg set wg0 private-key ./private
