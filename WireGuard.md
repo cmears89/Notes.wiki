@@ -1,5 +1,9 @@
 # WireGuard Peer-to-Peer Setup: 2 Clients
 
+###NOTE THE BELOW STEPS FOR KEY GENERATION IS BOOTY CHEEKS USE WG QUICK SETUP OR THIS VIDEO####
+---
+https://github.com/user-attachments/assets/96ed2734-0d07-4019-9bd0-b30a02698e20
+---
 ## 1. Key Generation
 
 On **Device 1**:
