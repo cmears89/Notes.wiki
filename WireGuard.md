@@ -6,12 +6,15 @@ https://github.com/user-attachments/assets/96ed2734-0d07-4019-9bd0-b30a02698e20
 ---
 ## Commands Step by step from Wireguard Quick start video
 ```
-peerA # ip link add wg0 type wireguard
-peerA # ip addr add 10.0.0.1/24 dev wg0
-peerA # wg set wg0 private-key ./private
-peerA # ip link set wg0 up
-peerA # ip addr
-peerA # wg
+wg genkey > private
+wg pubkey < private
+ip link add wg0 type wireguard
+ip addr add 10.0.0.1/24 dev wg0
+wg set wg0 private-key ./private
+ip link set wg0 up
+ip addr
+
+wg
 interface: wg0
   public key: <Key>
   private key: <Key>
