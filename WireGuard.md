@@ -22,6 +22,8 @@ interface: wg0
   listening port: 51820
 
 wg set wg0 peer <Peers Public Key> allowed-ips 10.0.0.2/32 endpoint 192.168.1.2:51820
+wg set wg0 listen-port 51820
+
 
 ###PEER B###
 wg genkey > private
@@ -37,6 +39,7 @@ interface: wg0
   listening port: 51820
 
 wg set wg0 peer <Peers Public Key> allowed-ips 10.0.0.1/32 endpoint 192.168.1.1:51820
+wg set wg0 listen-port 51820
 
 Ping both from either side and verify that the link is up
 
