@@ -9,6 +9,7 @@
 | Bring down interface         | `sudo ip link set <iface> down`        |
 | Add IP to interface          | `sudo ip addr add <ip>/<mask> dev <iface>` |
 | Remove IP from interface     | `sudo ip addr del <ip>/<mask> dev <iface>` |
+| Add a Gateway                | `sudo ip route add default via 192.168.1.254 dev eth0`|
 | Show routes                  | `ip route` or `route -n`               |
 | Create the Interface         | `sudo ip link add eth2 type dummy`     |
 
