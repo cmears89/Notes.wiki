@@ -69,6 +69,7 @@ ss -tulnp | grep 443
 | Traceroute to host        | `traceroute <host>`                       |
 | Test connectivity         | `nc -zv <host> <port>`                    |
 | Show interface stats      | `ip -s link`                              |
+| IPv4 Forward              | `sudo sysctl -w net.ipv4.ip_forward=1`    |
 
 ---
 
