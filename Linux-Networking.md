@@ -16,6 +16,15 @@
 *Example:*
 ```bash
 sudo ip link set eth1 up
+
+For NMCLI
+
+```bash 
+sudo nmcli connection add type ethernet ifname ENS_A ipv4.method manual ipv4.addresses IP
+sudo nmcli device reapply ENS_A
+
+or
+sudo nmcli connection {connection name} up 
 sudo ip addr add 192.168.10.5/24 dev eth1
 ```
 
