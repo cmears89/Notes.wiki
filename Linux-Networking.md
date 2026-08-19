@@ -16,7 +16,7 @@
 *Example:*
 ```bash
 sudo ip link set eth1 up
-
+```
 For NMCLI
 
 ```bash 
