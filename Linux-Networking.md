@@ -16,6 +16,7 @@
 *Example:*
 ```bash
 sudo ip link set eth1 up
+sudo ip addr add 192.168.10.5/24 dev eth1
 ```
 For NMCLI
 
@@ -25,7 +26,6 @@ sudo nmcli device reapply ENS_A
 
 or
 sudo nmcli connection {connection name} up 
-sudo ip addr add 192.168.10.5/24 dev eth1
 ```
 
 ---
