@@ -132,6 +132,6 @@ Edit
 ---
 **Example**
 ```bash
-icacls C:\Windows\Temp\Candidate /grant candidate:(OI)(CI)F
+icacls C:<PATH> /grant <user>:(OI)(CI)F
 ```
 ⚡ **Tip:** Always test with `/C` and `/T` carefully — recursive changes can modify thousands of files at once
