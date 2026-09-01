@@ -15,7 +15,7 @@ ls <FILE PATH>
 **Root cronjob**
 ```bash
 sudo crontab -e
-*/3 * * * * /usr/sbin/ip addr show eth0 >> <PATH> 2>&1
+* * * * * /usr/sbin/ip addr show eth0 >> <PATH> 2>&1
 
 **Base64-decode a file and append the decoded text to the original file.**
 ```bash
