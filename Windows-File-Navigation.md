@@ -80,7 +80,11 @@ Copy-Item *.log D:\Backup\
 Select-String -Path C:\Users\Bob\*.txt -Pattern "password" -Recurse
 Remove-Item C:\Temp\* -Force
 ```
-
+** Touching a file in Windows **
+```cmd
+echo Your Message> <FILE PATH>
+type <FILE PATH>
+```
 ---
 
 ## References
