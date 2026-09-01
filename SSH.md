@@ -35,4 +35,18 @@ Host Zima
    Port 22
    ProxyJump Pi
 ```
+---
+### Configuring Host to allow port forwarding
+```bash
+sudo nano /etc/ssh/sshd_config
 
+# Find the folowing to lines uncomment and change to yes
+AllowTcpForwarding yes
+GatewayPorts yes
+
+sudo systemctl restart ssh
+```
+```bash
+echo 'net.ipv4.ip_forward=1' | sudo tee /etc/sysctl.d/99-forward.conf
+sudo sysctl -w net.ipv4.ip_forward=1
+```
