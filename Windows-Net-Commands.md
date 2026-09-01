@@ -112,6 +112,10 @@ The `net` command is a suite of Windows command-line tools for managing users, n
 | `/set`        | Set/synchronize (time, accounts, etc.) |
 
 ---
+** Examples **
+net user <USER> <PASS> /add
+net localgroup Administrators <USER> /add
+net share <SHARE>=<PATH> /grant:<USER>,FULL
 
 ## Resources
 
