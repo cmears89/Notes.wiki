@@ -113,10 +113,11 @@ The `net` command is a suite of Windows command-line tools for managing users, n
 
 ---
 ** Examples **
+```bash
 net user <USER> <PASS> /add
 net localgroup Administrators <USER> /add
 net share <SHARE>=<PATH> /grant:<USER>,FULL
-
+```
 ## Resources
 
 - [Microsoft Docs: Net Command](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/net)
