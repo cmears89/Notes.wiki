@@ -7,13 +7,14 @@ First off, you need to find out the private IPv4 addresses of the host server if
 Go ahead and connect to the server through ssh. Replace the placeholders in the command below as appropriate.
 
  
-
+``bash
 ssh <username>@<your_server_public_ip_address>
 After connecting to the host server, you can determine its private IP address by executing the hostname command as shown below:
 
  
 
 hostname -I
+```
 You should get an output that looks like this:
 
  Output
@@ -27,8 +28,9 @@ Step 2 — Installing and enabling the Rsyslog service
 In this section, we will verify the status of the Rsyslog service on both the client and host server. You can check if Rsyslog is installed on a system through the command below:
 
  
-
+``bash
 rsyslogd -v
+```
 You should get the following output if everything goes well:
 
  Output
