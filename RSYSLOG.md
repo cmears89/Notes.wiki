@@ -28,7 +28,7 @@ Step 2 — Installing and enabling the Rsyslog service
 In this section, we will verify the status of the Rsyslog service on both the client and host server. You can check if Rsyslog is installed on a system through the command below:
 
  
-``bash
+```bash
 rsyslogd -v
 ```
 You should get the following output if everything goes well:
