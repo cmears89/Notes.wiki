@@ -7,7 +7,7 @@ First off, you need to find out the private IPv4 addresses of the host server if
 Go ahead and connect to the server through ssh. Replace the placeholders in the command below as appropriate.
 
  
-``bash
+```bash
 ssh <username>@<your_server_public_ip_address>
 After connecting to the host server, you can determine its private IP address by executing the hostname command as shown below:
 
