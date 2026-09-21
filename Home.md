@@ -20,6 +20,8 @@ Welcome to the Notes wiki!
 ---
 [SCP](https://github.com/cmears89/Notes/wiki/SCP) / [SSH](https://github.com/cmears89/Notes/wiki/SSH)
 ---
+[TAR](https://github.com/cmears89/Notes/wiki/TAR)
+---
 [Terminator](https://github.com/cmears89/Notes/wiki/Terminator) / [TMUX](https://github.com/cmears89/Notes/wiki/TMUX)
 ---
 [Windows File Navigation](https://github.com/cmears89/Notes/wiki/Windows-File-Navigation) / [Windows NET Commands](https://github.com/cmears89/Notes/wiki/Windows-Net-Commands)
