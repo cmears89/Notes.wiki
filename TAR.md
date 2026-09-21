@@ -54,7 +54,7 @@ GNU tar normally detects compression while reading, but explicit flags such as `
 | Exclude a directory | `tar -czvf backup.tar.gz --exclude='project/cache/' project/` | Skip a specific path. |
 | Exclude version-control data | `tar -czvf source.tar.gz --exclude-vcs project/` | Skip common VCS directories and files. |
 | Read paths from a file | `tar -cvf archive.tar -T file-list.txt` | Archive paths listed in a text file. |
-| Handle unusual filenames safely | `find data -print0 | tar --null -T - -czvf data.tar.gz` | Use null-delimited input for spaces and newlines. |
+| Handle unusual filenames safely | `find data -print0 \| tar --null -T - -czvf data.tar.gz` | Use null-delimited input for spaces and newlines. |
 
 Place exclusion options before the file or directory operands they should affect.
 
