@@ -16,6 +16,8 @@ Welcome to the Notes wiki!
 ---
 [NMAP](https://github.com/cmears89/Notes/wiki/NMAP)
 ---
+[REGEX](https://github.com/cmears89/Notes/wiki/REGEX)
+---
 [RegEdit](https://github.com/cmears89/Notes/wiki/RegEdit)
 ---
 [SCP](https://github.com/cmears89/Notes/wiki/SCP) / [SSH](https://github.com/cmears89/Notes/wiki/SSH)
