@@ -2,12 +2,21 @@
 
 A small self-hosted web app for your 3D printing to-do list. Paste a link to a model (Printables, MakerWorld, Thingiverse, Cults3D, or a direct STL/3MF link) and PrintQueue:
 
-- adds it to a shared, reorderable queue (up next, on the printer, finished)
+- adds it as a card on a shared board with columns you choose (it starts with Requests, Up next, Printing and Done), which you drag between or move from the card's menu
 - reads the model page for filament type, colour and grams, print settings, and the bill of materials (screws, heat-set inserts, nuts, bearings, magnets, rods, electronics and so on)
 - downloads the model files when it can and measures them, so you get a weight estimate even when the page doesn't list one
 - adds everything up on the dashboard under **What you'll need**: grams (and approximate metres) per material and colour, and a combined parts list with quantities, with a button to copy it as a shopping list
 
 It has sign-in with multiple users (admins can add people), and everything lives in one SQLite database plus a folder of model files.
+
+## Sharing it with someone
+
+Everyone signed in sees the same boards. Make each person an account on the **People** page. When they paste a link it lands in **Requests** (with an optional note and colour), and whoever runs the printer presses **Accept** to move it on. The chips above the board filter by who added a print, by tag, or by search.
+
+- **Columns** are yours to change under **Board settings**: add, rename, recolour and reorder them. Each column has three switches: new links land here, count its prints in "What you'll need", and prints here are done.
+- **Tags** (gift, office, needs sanding, whatever you like) are shared across boards and can be set on any print's page.
+- **More boards**, for example one for the office, can be added under Board settings. They appear as tabs.
+- **Notifications**: each person can set up phone notifications on their **Account** page, for when someone else adds a print, when their request is accepted, and when their print is done. ntfy (free app, no account needed), Discord, Slack, Gotify and generic JSON webhooks (Home Assistant, n8n) are supported.
 
 ## Install on TrueNAS SCALE
 
@@ -53,8 +62,9 @@ All optional, set as environment variables in the compose file.
 | `TZ` | UTC | Time zone for logs. |
 | `ADMIN_USERNAME`, `ADMIN_PASSWORD` | unset | Create the first admin automatically instead of using the setup page. Only used while there are no users. |
 | `THINGIVERSE_TOKEN` | unset | Thingiverse only answers its API with a token. Create a free app at thingiverse.com/developers and paste its app token here. |
-| `SESSION_COOKIE_SECURE` | false | Set to `true` when you reach PrintQueue over HTTPS (for example behind Nginx Proxy Manager or Traefik). |
-| `TRUST_PROXY` | false | Set to `true` behind a reverse proxy so client IPs and https links are correct. |
+| `TRUST_PROXY` | false | Set to `true` behind a Cloudflare Tunnel or other reverse proxy, so PrintQueue sees each visitor's real IP and whether they used HTTPS. |
+| `PUBLIC_URL` | unset | The address people use from outside, e.g. `https://print.example.com`. Used for links in notifications. |
+| `SESSION_COOKIE_SECURE` | auto | `auto` marks the sign-in cookie Secure when the request came over HTTPS, so the tunnel address and `http://<lan-ip>` both work. `true` forces it (LAN http sign-in then stops working). |
 | `SECRET_KEY` | generated | Signs sign-in cookies. Generated once and stored in `/data/secret_key` if unset. |
 | `DEFAULT_INFILL` | 15 | Infill % used for estimates when the page doesn't say. |
 | `DEFAULT_MATERIAL` | PLA | Material assumed when nothing is detected. |
@@ -66,15 +76,26 @@ All optional, set as environment variables in the compose file.
 | `ALLOW_PRIVATE_URLS` | false | Allow links to addresses on your own network (for example a NAS file share over http). Off by default so the server can't be pointed at internal services. |
 | `LOG_LEVEL` | INFO | Logging detail. |
 
+## Publishing with a Cloudflare Tunnel
+
+1. On your existing tunnel, add a public hostname (for example `print.example.com`) pointing at `http://<truenas-lan-ip>:30080`. Use the LAN IP, not `localhost`, because cloudflared runs in its own container.
+2. In Cloudflare Zero Trust, add a self-hosted Access application for that hostname with a policy that allows only your household's email addresses (one-time PIN login is fine). Set a long session, like a month. This keeps strangers from ever reaching the app.
+3. In the compose file, set `TRUST_PROXY: "true"` and `PUBLIC_URL: "https://print.example.com"`, then save the app so it restarts.
+4. Create your accounts before the hostname goes live: the first visitor to a fresh install gets to create the admin.
+
+Cloudflare's free plan rejects uploads over 100 MB. Upload very large model files from home over the LAN address instead.
+
 ## How the lists are worked out
 
-For each item, the filament list uses the best information available, in this order:
+"What you'll need" adds up every print in the columns switched on for it (by default Up next and Printing), and follows any filters you've set. For each print, the filament list uses the best information available, in this order:
 
 1. **Sliced 3MF files** from Bambu Studio or OrcaSlicer, which contain exact grams per filament.
 2. **The model page**: filament type, colour and weight written in the description or listed in the page data.
 3. **A measurement of the model files.** PrintQueue computes each part's volume and surface area and estimates weight as a solid shell of `SHELL_MM` plus the rest at the item's infill, using the density of the material. Treat it as a ballpark; supports, brims and purge waste aren't included.
 
 Parts come from the description: a "Bill of materials", "Hardware" or "What you need" section if there is one, otherwise recognisable parts anywhere in the text (M3×8 screws, heat-set inserts, 608ZZ bearings, 6×3 mm magnets, LM8UU, ESP32, servos, WS2812 LEDs and many more), with quantities when they're given.
+
+A colour asked for when adding a print replaces the detected colour of its main filament.
 
 Everything is editable. On an item you can change materials, colours and grams, add or remove parts, tick parts you already have (they drop off the shopping list), set the number of copies (quantities multiply) and change infill (estimates update). Once you edit the filament list, reading the page again leaves it alone until you choose **Reset to detected**. Automatically found parts you delete stay deleted.
 
@@ -91,4 +112,6 @@ Everything is editable. On an item you can change materials, colours and grams, 
 ```sh
 docker build -t printqueue .
 docker run -d -p 8080:8080 -v "$PWD/data:/data" printqueue
+```
 
+Or for development: `pip install -r requirements.txt`, then `DATA_DIR=./data python app.py`.
